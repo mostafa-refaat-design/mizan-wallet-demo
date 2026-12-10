@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mizan Wallet UI Kit - live preview</title>
+<style>
+/* Mizan Wallet UI Kit - base stylesheet */
+
+
+
+
+
+
+:root{
+  --ink:#0B211B; --ink-2:#12362C; --muted:#6C7F78; --line:#E6E3DA;
+  --bg:#F7F5EF; --surface:#FFFFFF; --emerald:#0F6B4F; --emerald-2:#0A4A37;
+  --mint:#DCEFE6; --gold:#C8A24A; --sand:#F1EBDD; --danger:#B3402F;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --shadow:0 10px 30px rgba(11,33,27,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body.phone{
+  width:390px;height:844px;overflow:hidden;position:relative;
+  background:var(--bg);color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+}
+body.phone[dir="rtl"]{font-family:'Cairo','Inter',sans-serif}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 22px 26px}
+.screen.with-tabs{padding-bottom:100px}
+.sb{display:flex;justify-content:space-between;align-items:center;height:52px;font-size:13px;font-weight:600;letter-spacing:.2px;padding:0 26px;flex:none}
+.sb .r{display:flex;gap:5px;align-items:center;opacity:.9}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:8px 0;flex:none}
+body[dir="rtl"] .nav{padding:10px 0 12px}
+body[dir="rtl"] .t1,body[dir="rtl"] .sec-title h3,body[dir="rtl"] .nav h2{line-height:1.7}
+.nav h2{font-size:17px;font-weight:600}
+.iconbtn{width:38px;height:38px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.4px}
+body[dir="rtl"] h1{letter-spacing:0;font-size:26px}
+p.sub{color:var(--muted);font-size:14px;margin-top:8px}
+.grow{flex:1}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(11,33,27,.04)}
+.card.flat{box-shadow:none}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:var(--emerald-2);flex:none}
+.av.sm{width:38px;height:38px;font-size:13px}
+.t1{font-weight:600;font-size:15px}
+.t2{color:var(--muted);font-size:13px;margin-top:2px}
+.amt{direction:ltr;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.amt.pos{color:var(--emerald)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:18px;background:var(--emerald);color:#fff;font-weight:600;font-size:16px;border:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.dark{background:var(--ink)}
+.btn.sm{height:44px;font-size:14px;border-radius:14px}
+.chip{padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.balance{background:linear-gradient(150deg,var(--emerald) 0%,var(--emerald-2) 60%,#083327 100%);color:#fff;border-radius:26px;padding:22px;position:relative;overflow:hidden}
+.balance:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(200,162,74,.18);top:-90px;inset-inline-end:-70px}
+.balance .lbl{font-size:12.5px;opacity:.72;letter-spacing:.4px;text-transform:uppercase}
+.balance .big{direction:ltr;font-size:34px;font-weight:700;letter-spacing:-.8px;margin-top:6px;font-variant-numeric:tabular-nums}
+.balance .cur{font-size:15px;font-weight:500;opacity:.8;margin-inline-start:6px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.action{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:500}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec-title h3{font-size:16px;font-weight:600}
+.sec-title a{font-size:13px;color:var(--emerald);font-weight:500;text-decoration:none}
+.list{display:flex;flex-direction:column;gap:2px}
+.item{display:flex;align-items:center;gap:12px;padding:11px 0}
+.item + .item{border-top:1px solid var(--line)}
+.ic{width:42px;height:42px;border-radius:13px;background:var(--sand);display:flex;align-items:center;justify-content:center;flex:none}
+.ic.green{background:var(--mint)}
+.tabs{position:absolute;bottom:0;inset-inline:0;height:84px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-around;padding-top:12px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);font-weight:500}
+.tab.on{color:var(--emerald)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;direction:ltr}
+.key{height:58px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;border-radius:16px}
+.key:active{background:var(--sand)}
+.amount-in{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:26px 0}
+.amount-in{direction:ltr}
+.amount-in .v{font-size:46px;font-weight:700;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.amount-in .c{font-size:20px;color:var(--muted);font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:var(--emerald)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px}
+.bars div{flex:1;border-radius:8px 8px 4px 4px;background:var(--mint)}
+.bars div.hi{background:var(--emerald)}
+.donut{width:132px;height:132px;border-radius:50%;background:conic-gradient(var(--emerald) 0 42%,var(--gold) 42% 68%,#8FBFAE 68% 88%,#E3DED1 88% 100%);position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--surface)}
+.badge{font-size:11px;font-weight:600;padding:5px 9px;border-radius:99px;background:var(--mint);color:var(--emerald-2)}
+.badge.gold{background:#F6EDD6;color:#7A5D16}
+.badge.red{background:#F8E3DE;color:var(--danger)}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center}
+.tick{width:92px;height:92px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;margin:26px auto 0}
+.tick svg{width:44px;height:44px;stroke:var(--emerald);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kv{display:flex;justify-content:space-between;padding:13px 0;font-size:14px}
+.kv + .kv{border-top:1px dashed var(--line)}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:600}
+.cc{height:196px;border-radius:24px;background:linear-gradient(135deg,#12362C,#0F6B4F 70%,#12856A);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cc:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.18);bottom:-80px;inset-inline-start:-40px}
+.cc .num{direction:ltr;font-size:19px;letter-spacing:3px;font-variant-numeric:tabular-nums}
+.cc .brand{font-size:13px;letter-spacing:1px;opacity:.85;text-transform:uppercase}
+.muted{color:var(--muted)}
+.sm{font-size:13px}
+.xs{font-size:12px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.gap8{gap:8px}.gap12{gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surface);border-radius:var(--r-md);padding:14px;border:1px solid var(--line)}
+.stat .n{direction:ltr;font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--sand);border-radius:14px;padding:4px;gap:4px}
+.seg div{flex:1;text-align:center;padding:9px;border-radius:11px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg div.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 6px rgba(11,33,27,.08)}
+.toggle{width:46px;height:28px;border-radius:99px;background:var(--emerald);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;inset-inline-end:3px}
+.toggle.off{background:var(--line)}
+.toggle.off:after{inset-inline-end:auto;inset-inline-start:3px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i.lg{width:24px;height:24px}
+
+html,body{background:#0B211B}
+body.demo{font-family:Inter,sans-serif;color:#fff;padding:48px 32px 80px;margin:0}
+header{max-width:1180px;margin:0 auto 36px}
+h1{font-size:36px;letter-spacing:-.6px;margin:0}
+.lead{color:#B9CFC7;margin-top:12px;font-size:15px;line-height:1.6;max-width:720px}
+.meta{margin-top:16px;font-size:13px;color:#C8A24A;letter-spacing:1.5px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;max-width:1180px;margin:0 auto}
+figure{margin:0}
+.stage{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);zoom:.78;width:390px;height:844px}
+figcaption{margin-top:10px;font-size:13px;color:#9FB6AE}
+footer{max-width:1180px;margin:56px auto 0;color:#6F8B82;font-size:13px}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.phone[dir="rtl"]{font-family:'Cairo','Inter',sans-serif}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet"></head>
+<body class="demo">
+<a href="https://payhip.com/b/vIa4i" style="display:block;position:sticky;top:0;z-index:9;background:#14110F;color:#fff;text-align:center;padding:14px 18px;font:600 15px/1.4 Inter,system-ui,sans-serif;text-decoration:none;letter-spacing:.2px">Get the kit - 10 wallet screens in Arabic and English, $29 on Payhip →</a>
+
+<header>
+<h1>Mizan Wallet - bilingual app UI kit</h1>
+<div class="meta">10 screens · English + Arabic</div>
+<p class="lead">Every screen below is live HTML and CSS from the kit, not an image. The Arabic set is a real right-to-left layout in Cairo, with amounts, card numbers and the keypad kept left-to-right so numbers read correctly.</p>
+</header>
+<div class="grid">
+<figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="grow"></div>
+<div class="center">
+  <div style="width:76px;height:76px;border-radius:24px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:28px">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8h14M7 8l-3 6a3 3 0 0 0 6 0zM17 8l-3 6a3 3 0 0 0 6 0z"/></svg>
+  </div>
+  <h1>Money that adds up.</h1>
+  <p class="sub" style="max-width:290px;margin-top:14px">Send, save and track every pound in one calm place. Built for Egypt, ready for the Gulf.</p>
+</div>
+<div class="grow"></div>
+<div class="card flat" style="background:var(--sand);margin-bottom:14px">
+  <div class="between"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.8 7.5 9 4.3-1.2 7.5-4.6 7.5-9V6z"/></svg><div><div class="t1">Verify your identity</div><div class="t2">Two minutes to unlock higher limits.</div></div></div></div>
+</div>
+<button class="btn">Create an account</button>
+<p class="center sm muted" style="margin:16px 0 4px">I already have an account</p></div>
+
+</div></div><figcaption>Onboarding · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">Mizan</div><div style="width:38px"></div></div>
+<div class="center mt24">
+  <div style="width:56px;height:56px;border-radius:18px;background:var(--mint);display:flex;align-items:center;justify-content:center;color:var(--emerald)"><svg class="i lg" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg></div>
+  <h1 style="font-size:22px;margin-top:18px">Enter your PIN</h1>
+  <div class="row mt20" style="gap:14px">
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--ink)"></span>
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--ink)"></span>
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--ink)"></span>
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--line)"></span>
+  </div>
+  <p class="sm muted mt16">Forgot PIN?</p>
+</div>
+<div class="keypad">
+  <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div>
+  <div class="key" style="font-size:13px;font-weight:600;color:var(--muted)">Skip</div>
+  <div class="key">0</div>
+  <div class="key"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B211B" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9l-6 6 6 6h11z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></div>
+</div></div>
+
+</div></div><figcaption>PIN entry · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen with-tabs"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div><div class="t2">Good morning</div><div style="font-size:19px;font-weight:700;margin-top:2px">Sara</div></div>
+<div class="row gap8"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div></div></div>
+<div class="balance">
+  <div class="between"><div class="lbl">Total balance</div><div class="badge gold" style="background:rgba(200,162,74,.22);color:#F3DFAE">Main account</div></div>
+  <div class="big">42,860.50<span class="cur">EGP</span></div>
+  <div class="actions">
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Send</span></div>
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg><span>Request</span></div>
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Top up</span></div>
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg><span>Bills</span></div>
+  </div>
+</div>
+<div class="grid2 mt16">
+  <div class="stat"><div class="t2">Savings</div><div class="n">12,300</div><div class="bar mt8"><span style="width:62%"></span></div></div>
+  <div class="stat"><div class="t2">This month</div><div class="n">- 4,180</div><div class="bar mt8"><span style="width:38%;background:var(--gold)"></span></div></div>
+</div>
+<div class="sec-title"><h3>Recent activity</h3><a>See all</a></div>
+<div class="list"><div class="item"><div class="ic "><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <div style="flex:1"><div class="t1">Vodafone Cash</div><div class="t2">Today</div></div>
+        <div class="amt ">- 250.00</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg></div>
+        <div style="flex:1"><div class="t1">Salary - Employer</div><div class="t2">Today</div></div>
+        <div class="amt pos">+ 18,400.00</div></div><div class="item"><div class="ic "><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <div style="flex:1"><div class="t1">Metro card</div><div class="t2">Yesterday</div></div>
+        <div class="amt ">- 60.00</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg></div>
+        <div style="flex:1"><div class="t1">Ahmed R.</div><div class="t2">Yesterday</div></div>
+        <div class="amt pos">+ 1,200.00</div></div></div></div>
+<nav class="tabs"><div class="tab on"><svg class="i lg" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg><span>Home</span></div><div class="tab"><svg class="i lg" viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg><span>Insights</span></div><div class="tab"><svg class="i lg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg><span>Cards</span></div><div class="tab"><svg class="i lg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><span>Profile</span></div></nav>
+</div></div><figcaption>Wallet home · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">Send</div><div style="width:38px"></div></div>
+<div class="center mt12"><div class="av" style="width:56px;height:56px;font-size:17px">AR</div>
+<div class="t1 mt8">Ahmed Ramadan</div><div class="t2">0100 234 5678</div></div>
+<div class="amount-in"><span class="v">1,250</span><span class="c">EGP</span></div>
+<div class="card flat" style="background:var(--sand)"><div class="between"><span class="sm">Fee</span><span class="sm" style="font-weight:600">Free</span></div></div>
+<div class="seg mt16"><div class="on">1,250</div><div>2,500</div><div>5,000</div></div>
+<div class="keypad">
+  <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div>
+  <div class="key" style="font-size:13px;font-weight:600;color:var(--muted)">.</div>
+  <div class="key">0</div>
+  <div class="key"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B211B" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9l-6 6 6 6h11z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></div>
+</div>
+<button class="btn mt12">Continue</button></div>
+
+</div></div><figcaption>Send money · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div style="width:38px"></div><div class="t1">Sent</div><div class="iconbtn" style="border:none;background:transparent">✕</div></div>
+<div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+<div class="center mt20"><h1 style="font-size:34px">1,250 <span style="font-size:18px;color:var(--muted)">EGP</span></h1>
+<p class="sub">Your transfer went through.</p></div>
+<div class="card mt24">
+  <div class="kv"><span class="k">To</span><span class="v">Ahmed Ramadan</span></div>
+  <div class="kv"><span class="k">Note</span><span class="v">Rent share</span></div>
+  <div class="kv"><span class="k">Fee</span><span class="v">Free</span></div>
+  <div class="kv"><span class="k">Reference</span><span class="v">MZ-8842-71</span></div>
+</div>
+<div class="grow"></div>
+<button class="btn">Done</button></div>
+
+</div></div><figcaption>Receipt · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">Cards</div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div></div>
+<div class="cc">
+  <div class="between"><span class="brand">Mizan</span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div>
+  <div><div class="num">4921 •••• •••• 8842</div>
+  <div class="between mt12" style="opacity:.85;font-size:12px"><span>ALEX MORGAN</span><span>Expires 09/29</span></div></div>
+</div>
+<div class="grid2 mt16">
+  <div class="stat"><div class="t2">Available</div><div class="n">18,420</div></div>
+  <div class="stat"><div class="t2">Spending limit</div><div class="n">25,000</div><div class="bar mt8"><span style="width:74%"></span></div></div>
+</div>
+<div class="card mt12"><div class="between"><div class="row"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="t1">Freeze card</span></div><div class="toggle"></div></div>
+<div class="between mt16"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg><span class="t1">Online payments</span></div><div class="toggle"></div></div>
+<div class="between mt16"><div class="row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span class="t1">International</span></div><div class="toggle off"></div></div></div>
+<div class="sec-title"><h3>Recent activity</h3><a>See all</a></div>
+<div class="list"><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div><div style="flex:1"><div class="t1">Uber</div><div class="t2">Today</div></div><div class="amt">- 84.00</div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div><div style="flex:1"><div class="t1">Breadfast</div><div class="t2">Today</div></div><div class="amt">- 210.00</div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div><div style="flex:1"><div class="t1">Talabat</div><div class="t2">Today</div></div><div class="amt">- 145.50</div></div></div></div>
+
+</div></div><figcaption>Cards · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="t1" style="font-size:19px;font-weight:700">Insights</div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="card">
+  <div class="between"><div><div class="t2">This month</div><div style="font-size:26px;font-weight:700;margin-top:4px">4,180 <span class="sm muted">EGP</span></div></div>
+  <div class="badge">- 8%</div></div>
+  <div class="bars mt16"><div class="" style="height:38%"></div><div class="" style="height:55%"></div><div class="" style="height:42%"></div><div class="" style="height:70%"></div><div class="hi" style="height:88%"></div><div class="" style="height:64%"></div><div class="" style="height:30%"></div></div>
+</div>
+<div class="card mt12">
+  <div class="row" style="gap:20px">
+    <div class="donut"></div>
+    <div style="flex:1;font-size:13px">
+      <div class="between"><span>Groceries</span><b>42%</b></div>
+      <div class="between mt8"><span>Transport</span><b>26%</b></div>
+      <div class="between mt8"><span>Eating out</span><b>20%</b></div>
+      <div class="between mt8"><span>Other</span><b>12%</b></div>
+    </div>
+  </div>
+</div>
+<div class="card mt12">
+  <div class="between"><span class="t1">Monthly budget</span><span class="sm muted">6,000 EGP</span></div>
+  <div class="bar mt12" style="height:10px"><span style="width:70%"></span></div>
+  <div class="between mt8"><span class="xs muted">4,180</span><span class="xs" style="color:var(--emerald);font-weight:600">1,820 left</span></div>
+</div>
+<div class="card flat mt12" style="background:var(--sand)"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg><div><div class="t1" style="font-size:14px">Savings goal</div><div class="t2">12,300 of 20,000</div></div></div></div></div>
+
+</div></div><figcaption>Insights · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">Upcoming bills</div><div style="width:38px"></div></div>
+<div class="card" style="background:var(--ink);color:#fff">
+  <div class="t2" style="color:rgba(255,255,255,.65)">Upcoming bills</div>
+  <div style="font-size:28px;font-weight:700;margin-top:6px">1,045 <span class="sm" style="opacity:.7">EGP</span></div>
+  <button class="btn mt16" style="background:var(--gold);color:#241B05">Pay</button>
+</div>
+<div class="sec-title"><h3>This month</h3></div>
+<div class="list"><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Electricity - North Delta</div><div class="t2">Due</div></div>
+        <div style="text-align:end"><div class="amt">480.00</div><span class="badge red" style="margin-top:4px;display:inline-block">Pay</span></div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Vodafone Home</div><div class="t2">12 Dec</div></div>
+        <div style="text-align:end"><div class="amt">320.00</div><span class="badge " style="margin-top:4px;display:inline-block">12 Dec</span></div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Metro subscription</div><div class="t2">15 Dec</div></div>
+        <div style="text-align:end"><div class="amt">150.00</div><span class="badge " style="margin-top:4px;display:inline-block">15 Dec</span></div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Water - Fayoum</div><div class="t2">Paid</div></div>
+        <div style="text-align:end"><div class="amt">95.00</div><span class="badge gold" style="margin-top:4px;display:inline-block">Paid</span></div></div></div></div>
+
+</div></div><figcaption>Bills · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">Notifications</div><a class="sm" style="color:var(--emerald);font-weight:500">Mark all read</a></div>
+<div class="list mt12"><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">Sent</div><div class="t2">1,250 EGP · Ahmed Ramadan</div></div><div class="xs muted">2 min</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">Savings goal</div><div class="t2">12,300 / 20,000 EGP</div></div><div class="xs muted">1 h</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">Vodafone Home</div><div class="t2">320 EGP · 12 Dec</div></div><div class="xs muted">3 h</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">Verify your identity</div><div class="t2">Two minutes to unlock higher limits.</div></div><div class="xs muted">1 d</div></div></div></div>
+
+</div></div><figcaption>Alerts · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="ltr">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="t1" style="font-size:19px;font-weight:700">Profile</div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="card"><div class="row"><div class="av" style="width:54px;height:54px;font-size:18px">SM</div>
+<div style="flex:1"><div class="t1" style="font-size:17px">Sara</div><div class="t2">sara@example.com</div></div>
+<div class="badge">Verify</div></div></div>
+<div class="card flat mt12" style="border:1px solid var(--line)">
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.8 7.5 9 4.3-1.2 7.5-4.6 7.5-9V6z"/></svg></div><div style="flex:1"><div class="t1">Security</div></div><span class="sm muted">PIN</span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div><div style="flex:1"><div class="t1">Language</div></div><span class="sm muted">العربية</span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></div><div style="flex:1"><div class="t1">Appearance</div></div><span class="sm muted">Auto</span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.2c-.7.4-1.1 1-1.1 1.8"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg></div><div style="flex:1"><div class="t1">Help centre</div></div><span class="sm muted"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+</div>
+<div class="grow"></div>
+<button class="btn ghost" style="color:var(--danger);border-color:#F0D9D4">Sign out</button></div>
+
+</div></div><figcaption>Profile · English</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="grow"></div>
+<div class="center">
+  <div style="width:76px;height:76px;border-radius:24px;background:var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:28px">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8h14M7 8l-3 6a3 3 0 0 0 6 0zM17 8l-3 6a3 3 0 0 0 6 0z"/></svg>
+  </div>
+  <h1>فلوس بتكبر معاك.</h1>
+  <p class="sub" style="max-width:290px;margin-top:14px">حوّل، ادّخر، وتابع كل جنيه في مكان واحد هادي. مبني لمصر وجاهز للخليج.</p>
+</div>
+<div class="grow"></div>
+<div class="card flat" style="background:var(--sand);margin-bottom:14px">
+  <div class="between"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.8 7.5 9 4.3-1.2 7.5-4.6 7.5-9V6z"/></svg><div><div class="t1">أكمل التحقق من هويتك</div><div class="t2">دقيقتين وتفتح حدود أعلى.</div></div></div></div>
+</div>
+<button class="btn">افتح حساب</button>
+<p class="center sm muted" style="margin:16px 0 4px">عندي حساب بالفعل</p></div>
+
+</div></div><figcaption>Onboarding · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">ميزان</div><div style="width:38px"></div></div>
+<div class="center mt24">
+  <div style="width:56px;height:56px;border-radius:18px;background:var(--mint);display:flex;align-items:center;justify-content:center;color:var(--emerald)"><svg class="i lg" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg></div>
+  <h1 style="font-size:22px;margin-top:18px">أدخل الرقم السري</h1>
+  <div class="row mt20" style="gap:14px">
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--ink)"></span>
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--ink)"></span>
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--ink)"></span>
+    <span style="width:14px;height:14px;border-radius:50%;background:var(--line)"></span>
+  </div>
+  <p class="sm muted mt16">نسيت الرقم؟</p>
+</div>
+<div class="keypad">
+  <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div>
+  <div class="key" style="font-size:13px;font-weight:600;color:var(--muted)">تخطي</div>
+  <div class="key">0</div>
+  <div class="key"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B211B" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9l-6 6 6 6h11z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></div>
+</div></div>
+
+</div></div><figcaption>PIN entry · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen with-tabs"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div><div class="t2">صباح الخير</div><div style="font-size:19px;font-weight:700;margin-top:2px">سارة</div></div>
+<div class="row gap8"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div></div></div>
+<div class="balance">
+  <div class="between"><div class="lbl">إجمالي الرصيد</div><div class="badge gold" style="background:rgba(200,162,74,.22);color:#F3DFAE">الحساب الرئيسي</div></div>
+  <div class="big">42,860.50<span class="cur">EGP</span></div>
+  <div class="actions">
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg><span>تحويل</span></div>
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg><span>طلب</span></div>
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>شحن</span></div>
+    <div class="action"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg><span>الفواتير</span></div>
+  </div>
+</div>
+<div class="grid2 mt16">
+  <div class="stat"><div class="t2">المدخرات</div><div class="n">12,300</div><div class="bar mt8"><span style="width:62%"></span></div></div>
+  <div class="stat"><div class="t2">هذا الشهر</div><div class="n">- 4,180</div><div class="bar mt8"><span style="width:38%;background:var(--gold)"></span></div></div>
+</div>
+<div class="sec-title"><h3>آخر الحركات</h3><a>الكل</a></div>
+<div class="list"><div class="item"><div class="ic "><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <div style="flex:1"><div class="t1">Vodafone Cash</div><div class="t2">اليوم</div></div>
+        <div class="amt ">- 250.00</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg></div>
+        <div style="flex:1"><div class="t1">Salary - Employer</div><div class="t2">اليوم</div></div>
+        <div class="amt pos">+ 18,400.00</div></div><div class="item"><div class="ic "><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        <div style="flex:1"><div class="t1">Metro card</div><div class="t2">أمس</div></div>
+        <div class="amt ">- 60.00</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M17 7 7 17M15 17H7V9"/></svg></div>
+        <div style="flex:1"><div class="t1">Ahmed R.</div><div class="t2">أمس</div></div>
+        <div class="amt pos">+ 1,200.00</div></div></div></div>
+<nav class="tabs"><div class="tab on"><svg class="i lg" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7v9a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></div><div class="tab"><svg class="i lg" viewBox="0 0 24 24"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg><span>التحليل</span></div><div class="tab"><svg class="i lg" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg><span>البطاقات</span></div><div class="tab"><svg class="i lg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><span>حسابي</span></div></nav>
+</div></div><figcaption>Wallet home · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">تحويل</div><div style="width:38px"></div></div>
+<div class="center mt12"><div class="av" style="width:56px;height:56px;font-size:17px">AR</div>
+<div class="t1 mt8">Ahmed Ramadan</div><div class="t2">0100 234 5678</div></div>
+<div class="amount-in"><span class="v">1,250</span><span class="c">EGP</span></div>
+<div class="card flat" style="background:var(--sand)"><div class="between"><span class="sm">العمولة</span><span class="sm" style="font-weight:600">مجانًا</span></div></div>
+<div class="seg mt16"><div class="on">1,250</div><div>2,500</div><div>5,000</div></div>
+<div class="keypad">
+  <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key">7</div><div class="key">8</div><div class="key">9</div>
+  <div class="key" style="font-size:13px;font-weight:600;color:var(--muted)">.</div>
+  <div class="key">0</div>
+  <div class="key"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B211B" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9l-6 6 6 6h11z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></div>
+</div>
+<button class="btn mt12">متابعة</button></div>
+
+</div></div><figcaption>Send money · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div style="width:38px"></div><div class="t1">تم التحويل</div><div class="iconbtn" style="border:none;background:transparent">✕</div></div>
+<div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+<div class="center mt20"><h1 style="font-size:34px">1,250 <span style="font-size:18px;color:var(--muted)">EGP</span></h1>
+<p class="sub">التحويل وصل بنجاح.</p></div>
+<div class="card mt24">
+  <div class="kv"><span class="k">إلى</span><span class="v">Ahmed Ramadan</span></div>
+  <div class="kv"><span class="k">ملاحظة</span><span class="v">Rent share</span></div>
+  <div class="kv"><span class="k">العمولة</span><span class="v">مجانًا</span></div>
+  <div class="kv"><span class="k">رقم العملية</span><span class="v">MZ-8842-71</span></div>
+</div>
+<div class="grow"></div>
+<button class="btn">تم</button></div>
+
+</div></div><figcaption>Receipt · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">البطاقات</div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div></div>
+<div class="cc">
+  <div class="between"><span class="brand">Mizan</span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div>
+  <div><div class="num">4921 •••• •••• 8842</div>
+  <div class="between mt12" style="opacity:.85;font-size:12px"><span>ALEX MORGAN</span><span>تنتهي 09/29</span></div></div>
+</div>
+<div class="grid2 mt16">
+  <div class="stat"><div class="t2">المتاح</div><div class="n">18,420</div></div>
+  <div class="stat"><div class="t2">حد الصرف</div><div class="n">25,000</div><div class="bar mt8"><span style="width:74%"></span></div></div>
+</div>
+<div class="card mt12"><div class="between"><div class="row"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="t1">تجميد البطاقة</span></div><div class="toggle"></div></div>
+<div class="between mt16"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg><span class="t1">Online payments</span></div><div class="toggle"></div></div>
+<div class="between mt16"><div class="row"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span class="t1">International</span></div><div class="toggle off"></div></div></div>
+<div class="sec-title"><h3>آخر الحركات</h3><a>الكل</a></div>
+<div class="list"><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div><div style="flex:1"><div class="t1">Uber</div><div class="t2">اليوم</div></div><div class="amt">- 84.00</div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div><div style="flex:1"><div class="t1">Breadfast</div><div class="t2">اليوم</div></div><div class="amt">- 210.00</div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div><div style="flex:1"><div class="t1">Talabat</div><div class="t2">اليوم</div></div><div class="amt">- 145.50</div></div></div></div>
+
+</div></div><figcaption>Cards · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="t1" style="font-size:19px;font-weight:700">التحليل</div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="card">
+  <div class="between"><div><div class="t2">هذا الشهر</div><div style="font-size:26px;font-weight:700;margin-top:4px">4,180 <span class="sm muted">EGP</span></div></div>
+  <div class="badge">- 8%</div></div>
+  <div class="bars mt16"><div class="" style="height:38%"></div><div class="" style="height:55%"></div><div class="" style="height:42%"></div><div class="" style="height:70%"></div><div class="hi" style="height:88%"></div><div class="" style="height:64%"></div><div class="" style="height:30%"></div></div>
+</div>
+<div class="card mt12">
+  <div class="row" style="gap:20px">
+    <div class="donut"></div>
+    <div style="flex:1;font-size:13px">
+      <div class="between"><span>بقالة</span><b>42%</b></div>
+      <div class="between mt8"><span>مواصلات</span><b>26%</b></div>
+      <div class="between mt8"><span>مطاعم</span><b>20%</b></div>
+      <div class="between mt8"><span>أخرى</span><b>12%</b></div>
+    </div>
+  </div>
+</div>
+<div class="card mt12">
+  <div class="between"><span class="t1">ميزانية الشهر</span><span class="sm muted">6,000 EGP</span></div>
+  <div class="bar mt12" style="height:10px"><span style="width:70%"></span></div>
+  <div class="between mt8"><span class="xs muted">4,180</span><span class="xs" style="color:var(--emerald);font-weight:600">1,820 متبقي</span></div>
+</div>
+<div class="card flat mt12" style="background:var(--sand)"><div class="row"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg><div><div class="t1" style="font-size:14px">هدف الادخار</div><div class="t2">12,300 من 20,000</div></div></div></div></div>
+
+</div></div><figcaption>Insights · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">فواتير قادمة</div><div style="width:38px"></div></div>
+<div class="card" style="background:var(--ink);color:#fff">
+  <div class="t2" style="color:rgba(255,255,255,.65)">فواتير قادمة</div>
+  <div style="font-size:28px;font-weight:700;margin-top:6px">1,045 <span class="sm" style="opacity:.7">EGP</span></div>
+  <button class="btn mt16" style="background:var(--gold);color:#241B05">ادفع</button>
+</div>
+<div class="sec-title"><h3>هذا الشهر</h3></div>
+<div class="list"><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Electricity - North Delta</div><div class="t2">مستحقة</div></div>
+        <div style="text-align:end"><div class="amt">480.00</div><span class="badge red" style="margin-top:4px;display:inline-block">ادفع</span></div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Vodafone Home</div><div class="t2">12 Dec</div></div>
+        <div style="text-align:end"><div class="amt">320.00</div><span class="badge " style="margin-top:4px;display:inline-block">12 Dec</span></div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Metro subscription</div><div class="t2">15 Dec</div></div>
+        <div style="text-align:end"><div class="amt">150.00</div><span class="badge " style="margin-top:4px;display:inline-block">15 Dec</span></div></div><div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <div style="flex:1"><div class="t1">Water - Fayoum</div><div class="t2">مدفوعة</div></div>
+        <div style="text-align:end"><div class="amt">95.00</div><span class="badge gold" style="margin-top:4px;display:inline-block">مدفوعة</span></div></div></div></div>
+
+</div></div><figcaption>Bills · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></div><div class="t1">الإشعارات</div><a class="sm" style="color:var(--emerald);font-weight:500">تحديد الكل كمقروء</a></div>
+<div class="list mt12"><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">تم التحويل</div><div class="t2">1,250 EGP · Ahmed Ramadan</div></div><div class="xs muted">2 min</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">هدف الادخار</div><div class="t2">12,300 / 20,000 EGP</div></div><div class="xs muted">1 h</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">Vodafone Home</div><div class="t2">320 EGP · 12 Dec</div></div><div class="xs muted">3 h</div></div><div class="item"><div class="ic green"><svg class="i" viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.6 2.4h15.2z"/><path d="M10 20.5h4"/></svg></div><div style="flex:1"><div class="t1">أكمل التحقق من هويتك</div><div class="t2">دقيقتين وتفتح حدود أعلى.</div></div><div class="xs muted">1 d</div></div></div></div>
+
+</div></div><figcaption>Alerts · Arabic</figcaption></figure><figure><div class="stage"><div class="phone" dir="rtl">
+<div class="screen"><div class="sb"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4a10 10 0 0 1 14 0M3.6 6.6a6.4 6.4 0 0 1 8.8 0"/><circle cx="8" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="22" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" opacity=".5"/></svg></span></div><div class="nav"><div class="t1" style="font-size:19px;font-weight:700">حسابي</div><div class="iconbtn"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="card"><div class="row"><div class="av" style="width:54px;height:54px;font-size:18px">SM</div>
+<div style="flex:1"><div class="t1" style="font-size:17px">سارة</div><div class="t2">sara@example.com</div></div>
+<div class="badge">أكمل</div></div></div>
+<div class="card flat mt12" style="border:1px solid var(--line)">
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.8 7.5 9 4.3-1.2 7.5-4.6 7.5-9V6z"/></svg></div><div style="flex:1"><div class="t1">الأمان</div></div><span class="sm muted">PIN</span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div><div style="flex:1"><div class="t1">اللغة</div></div><span class="sm muted">العربية</span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></div><div style="flex:1"><div class="t1">Appearance</div></div><span class="sm muted">Auto</span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="item"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.2c-.7.4-1.1 1-1.1 1.8"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg></div><div style="flex:1"><div class="t1">مركز المساعدة</div></div><span class="sm muted"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+</div>
+<div class="grow"></div>
+<button class="btn ghost" style="color:var(--danger);border-color:#F0D9D4">تسجيل الخروج</button></div>
+
+</div></div><figcaption>Profile · Arabic</figcaption></figure>
+</div>
+<footer>Mizan Wallet UI Kit v1.0 - Studio 4539</footer>
+</body></html>
